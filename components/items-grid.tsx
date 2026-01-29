@@ -9,13 +9,11 @@ import {
   X,
   SlidersHorizontal,
   ChevronDown,
-  Heart,
   Eye,
   LayoutGrid,
   List as ListIcon,
   ShoppingBag,
   Flame,
-  Tag,
   ShoppingCart,
   Check,
 } from "lucide-react";
@@ -202,12 +200,12 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
       ${playfair.variable} ${cinzel.variable} ${cormorant.variable} 
       ${prata.variable} ${oldStandard.variable} ${italiana.variable} 
       ${bodoni.variable} ${unna.variable}
-      min-h-screen bg-[var(--background)] text-[var(--text)] pb-20 font-sans transition-colors duration-300
+      min-h-screen bg-background text-(--text) pb-20 font-sans transition-colors duration-300
     `}
     >
       {/* --- Control Dashboard --- */}
-      <div className="sticky top-0 z-40 bg-[var(--background)]/95 backdrop-blur-md border-b border-[var(--border)] shadow-sm">
-        <div className="max-w-[1800px] mx-auto p-4 md:p-6 space-y-4">
+      <div className="sticky top-0 z-40 bg-(--background)/95 backdrop-blur-md border-b border-border shadow-sm">
+        <div className="max-w-450 mx-auto p-4 md:p-6 space-y-4">
           <div className="flex flex-col lg:flex-row gap-4 items-end lg:items-center justify-between">
             {/* Search */}
             <div className="w-full lg:w-1/3 relative group">
@@ -220,13 +218,13 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                 }
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-10 py-3 bg-[var(--input)] text-[var(--foreground)] border border-[var(--border)] rounded-[var(--radius)] focus:ring-2 focus:ring-[var(--ring)] focus:border-transparent outline-none transition-all font-cormorant text-xl placeholder:text-[var(--muted-foreground)]"
+                className="w-full pl-10 pr-10 py-3 bg-input text-foreground border border-border rounded-(--radius) focus:ring-2 focus:ring-ring focus:border-transparent outline-none transition-all font-cormorant text-xl placeholder:text-muted-foreground"
               />
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-[var(--muted-foreground)]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] hover:text-[var(--primary)]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -236,32 +234,32 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
             {/* Controls Group */}
             <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
               {/* Sort */}
-              <div className="relative flex-grow sm:flex-grow-0">
+              <div className="relative grow sm:grow-0">
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="w-full sm:w-48 appearance-none bg-[var(--secondary)] text-[var(--secondary-foreground)] pl-4 pr-10 py-3 rounded-[var(--radius)] font-cinzel text-sm border-none cursor-pointer focus:ring-2 focus:ring-[var(--ring)] outline-none"
+                  className="w-full sm:w-48 appearance-none bg-secondary text-secondary-foreground pl-4 pr-10 py-3 rounded-(--radius) font-cinzel text-sm border-none cursor-pointer focus:ring-2 focus:ring-ring outline-none"
                 >
                   <option value="default">Featured</option>
                   <option value="price-asc">Price: Low to High</option>
                   <option value="price-desc">Price: High to Low</option>
                   <option value="calories-asc">Calories: Low to High</option>
                 </select>
-                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted-foreground)] pointer-events-none" />
+                <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
               </div>
 
               {/* View Toggle */}
-              <div className="flex bg-[var(--secondary)] p-1 rounded-[var(--radius)]">
+              <div className="flex bg-secondary p-1 rounded-(--radius)">
                 <button
                   onClick={() => setViewMode("grid")}
-                  className={`p-2 rounded-[calc(var(--radius)-4px)] transition-all ${viewMode === "grid" ? "bg-[var(--background)] text-[var(--primary)] shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`}
+                  className={`p-2 rounded-[calc(var(--radius)-4px)] transition-all ${viewMode === "grid" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                   title="Grid View"
                 >
                   <LayoutGrid className="h-5 w-5" />
                 </button>
                 <button
                   onClick={() => setViewMode("list")}
-                  className={`p-2 rounded-[calc(var(--radius)-4px)] transition-all ${viewMode === "list" ? "bg-[var(--background)] text-[var(--primary)] shadow-sm" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}`}
+                  className={`p-2 rounded-[calc(var(--radius)-4px)] transition-all ${viewMode === "list" ? "bg-background text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
                   title="List View"
                 >
                   <ListIcon className="h-5 w-5" />
@@ -271,16 +269,16 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
               {/* Filter Toggle */}
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className={`px-5 py-3 rounded-[var(--radius)] flex items-center gap-2 font-cinzel text-sm transition-all border ${
+                className={`px-5 py-3 rounded-(--radius) flex items-center gap-2 font-cinzel text-sm transition-all border ${
                   showFilters
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
-                    : "bg-transparent text-[var(--primary)] border-[var(--primary)] hover:bg-[var(--primary)]/10"
+                    ? "bg-primary text-primary-foreground border-transparent"
+                    : "bg-transparent text-primary border-primary hover:bg-(--primary)/10"
                 }`}
               >
                 <SlidersHorizontal className="h-4 w-4" />
                 <span className="hidden sm:inline">Filter</span>
                 {selectedTags.length > 0 && (
-                  <span className="bg-[var(--highlight)] text-[var(--primary)] w-5 h-5 flex items-center justify-center text-[10px] rounded-full font-bold shadow-sm">
+                  <span className="bg-(--highlight) text-primary w-5 h-5 flex items-center justify-center text-[10px] rounded-full font-bold shadow-sm">
                     {selectedTags.length}
                   </span>
                 )}
@@ -300,7 +298,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                 {selectedTags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--accent)] text-[var(--accent-foreground)] rounded-full text-sm font-medium shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 bg-accent text-accent-foreground rounded-full text-sm font-medium shadow-sm"
                   >
                     {tag}
                     <button
@@ -313,7 +311,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                 ))}
                 <button
                   onClick={resetFilters}
-                  className="text-[var(--destructive)] text-xs hover:underline px-2 font-bold"
+                  className="text-destructive text-xs hover:underline px-2 font-bold"
                 >
                   Clear All
                 </button>
@@ -329,10 +327,10 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
               initial={{ height: 0 }}
               animate={{ height: "auto" }}
               exit={{ height: 0 }}
-              className="border-t border-[var(--border)] bg-[var(--card)] overflow-hidden"
+              className="border-t border-border bg-card overflow-hidden"
             >
-              <div className="max-w-[1800px] mx-auto p-4 md:p-6">
-                <p className="text-[var(--muted-foreground)] font-cinzel text-xs tracking-widest mb-3 uppercase">
+              <div className="max-w-450 mx-auto p-4 md:p-6">
+                <p className="text-muted-foreground font-cinzel text-xs tracking-widest mb-3 uppercase">
                   Filter by Category
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -344,8 +342,8 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                         onClick={() => toggleTag(tag)}
                         className={`px-4 py-1.5 rounded-full text-sm font-cormorant font-semibold transition-all border ${
                           isSelected
-                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
-                            : "bg-transparent text-[var(--muted-foreground)] border-[var(--border)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-transparent text-muted-foreground border-border hover:border-primary hover:text-primary"
                         }`}
                       >
                         {tag}
@@ -360,9 +358,9 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
       </div>
 
       {/* --- Main Grid/List Content --- */}
-      <div className="max-w-[1800px] mx-auto p-4 md:p-8">
+      <div className="max-w-450 mx-auto p-4 md:p-8">
         <div className="flex items-center justify-between mb-8">
-          <span className="font-bodoni text-[var(--muted-foreground)] italic">
+          <span className="font-bodoni text-muted-foreground italic">
             Found {filteredItems.length} treasures
           </span>
         </div>
@@ -391,9 +389,9 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                 >
                   {viewMode === "grid" ? (
                     // --- Grid Card View ---
-                    <div className="group relative bg-[var(--card)] rounded-[var(--radius)] border border-[var(--border)] hover:border-[var(--accent)] hover:shadow-lg transition-all duration-300 h-full flex flex-col overflow-hidden">
+                    <div className="group relative bg-card rounded-(--radius) border border-border hover:border-accent hover:shadow-lg transition-all duration-300 h-full flex flex-col overflow-hidden">
                       {/* Image Area */}
-                      <div className="relative aspect-[4/3] overflow-hidden bg-[var(--secondary)]">
+                      <div className="relative aspect-4/3 overflow-hidden bg-secondary">
                         <Image
                           src={item.image}
                           alt={item.name.en}
@@ -405,7 +403,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
                           <button
                             onClick={(e) => openQuickView(e, item)}
-                            className="bg-[var(--background)] text-[var(--text)] p-3 rounded-full hover:scale-110 transition-transform shadow-xl"
+                            className="bg-background text-(--text) p-3 rounded-full hover:scale-110 transition-transform shadow-xl"
                             title="Quick View"
                           >
                             <Eye className="w-5 h-5" />
@@ -419,7 +417,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                             className={`p-2 rounded-full backdrop-blur-sm transition-all ${
                               addedItems.has(item.slug)
                                 ? "bg-green-600 text-white shadow-md"
-                                : "bg-[var(--background)]/80 text-[var(--muted-foreground)] hover:text-[var(--primary)]"
+                                : "bg-(--background)/80 text-muted-foreground hover:text-primary"
                             }`}
                           >
                             {addedItems.has(item.slug) ? (
@@ -434,28 +432,28 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                       {/* Content */}
                       <div className="p-5 flex-1 flex flex-col">
                         <div className="flex justify-between items-start mb-2">
-                          <h3 className="font-playfair text-xl font-bold text-[var(--text)] leading-tight group-hover:text-[var(--primary)] transition-colors">
+                          <h3 className="font-playfair text-xl font-bold text-(--text) leading-tight group-hover:text-primary transition-colors">
                             {locale === "en" ? item.name.en : item.name.bn}
                           </h3>
-                          <span className="font-prata font-bold text-[var(--highlight)] text-lg whitespace-nowrap ml-2">
+                          <span className="font-prata font-bold text-(--highlight) text-lg whitespace-nowrap ml-2">
                             ₹{item.price}
                           </span>
                         </div>
 
-                        <p className="font-cormorant text-[var(--muted-foreground)] text-lg line-clamp-2 mb-4 leading-snug">
+                        <p className="font-cormorant text-muted-foreground text-lg line-clamp-2 mb-4 leading-snug">
                           {locale === "en"
                             ? item.description.en
                             : item.description.bn}
                         </p>
 
-                        <div className="mt-auto pt-4 border-t border-[var(--border)] flex items-center justify-between text-sm">
-                          <span className="flex items-center gap-1 text-[var(--muted-foreground)] font-cinzel text-xs">
-                            <Flame className="w-3 h-3 text-[var(--highlight)]" />
+                        <div className="mt-auto pt-4 border-t border-border flex items-center justify-between text-sm">
+                          <span className="flex items-center gap-1 text-muted-foreground font-cinzel text-xs">
+                            <Flame className="w-3 h-3 text-(--highlight)" />
                             {item.calories} kcal
                           </span>
                           <Link
                             href={`/${locale}/items/${item.slug}`}
-                            className="text-[var(--primary)] font-bold font-cinzel text-xs uppercase tracking-widest hover:underline decoration-[var(--accent)] underline-offset-4"
+                            className="text-primary font-bold font-cinzel text-xs uppercase tracking-widest hover:underline decoration-accent underline-offset-4"
                           >
                             Details &rarr;
                           </Link>
@@ -464,8 +462,8 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                     </div>
                   ) : (
                     // --- List Row View ---
-                    <div className="group flex flex-col sm:flex-row bg-[var(--card)] rounded-[var(--radius)] border border-[var(--border)] overflow-hidden hover:border-[var(--accent)] hover:shadow-md transition-all">
-                      <div className="relative w-full sm:w-48 aspect-[4/3] sm:aspect-auto shrink-0 bg-[var(--secondary)]">
+                    <div className="group flex flex-col sm:flex-row bg-card rounded-(--radius) border border-border overflow-hidden hover:border-accent hover:shadow-md transition-all">
+                      <div className="relative w-full sm:w-48 aspect-4/3 sm:aspect-auto shrink-0 bg-secondary">
                         <Image
                           src={item.image}
                           alt={item.name.en}
@@ -473,10 +471,10 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                           className="object-cover"
                         />
                       </div>
-                      <div className="p-5 flex flex-col sm:flex-row flex-grow gap-4 justify-between">
-                        <div className="space-y-2 flex-grow">
+                      <div className="p-5 flex flex-col sm:flex-row grow gap-4 justify-between">
+                        <div className="space-y-2 grow">
                           <div className="flex items-center gap-3">
-                            <h3 className="font-playfair text-2xl font-bold text-[var(--text)]">
+                            <h3 className="font-playfair text-2xl font-bold text-(--text)">
                               {locale === "en" ? item.name.en : item.name.bn}
                             </h3>
                             {/* Show small check if added */}
@@ -484,7 +482,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                               <Check className="w-4 h-4 text-green-600" />
                             )}
                           </div>
-                          <p className="font-cormorant text-[var(--muted-foreground)] text-lg line-clamp-2 max-w-xl">
+                          <p className="font-cormorant text-muted-foreground text-lg line-clamp-2 max-w-xl">
                             {locale === "en"
                               ? item.description.en
                               : item.description.bn}
@@ -493,21 +491,21 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                             {item.tags.map((t) => (
                               <span
                                 key={t}
-                                className="text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] px-2 py-1 rounded-md uppercase font-cinzel"
+                                className="text-xs bg-secondary text-secondary-foreground px-2 py-1 rounded-md uppercase font-cinzel"
                               >
                                 {t}
                               </span>
                             ))}
                           </div>
                         </div>
-                        <div className="flex sm:flex-col justify-between items-end gap-4 shrink-0 border-t sm:border-t-0 sm:border-l border-[var(--border)] pt-4 sm:pt-0 sm:pl-6">
-                          <span className="font-prata text-2xl text-[var(--highlight)] font-bold">
+                        <div className="flex sm:flex-col justify-between items-end gap-4 shrink-0 border-t sm:border-t-0 sm:border-l border-border pt-4 sm:pt-0 sm:pl-6">
+                          <span className="font-prata text-2xl text-(--highlight) font-bold">
                             ₹{item.price}
                           </span>
                           <div className="flex gap-2">
                             <button
                               onClick={(e) => openQuickView(e, item)}
-                              className="p-2 border border-[var(--border)] rounded-md hover:bg-[var(--secondary)] text-[var(--muted-foreground)]"
+                              className="p-2 border border-border rounded-md hover:bg-secondary text-muted-foreground"
                               title="Quick View"
                             >
                               <Eye className="w-5 h-5" />
@@ -516,7 +514,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                             {/* List View Add to Cart Button */}
                             <button
                               onClick={(e) => handleAddToCart(e, item)}
-                              className={`p-2 border border-[var(--border)] rounded-md hover:bg-[var(--secondary)] transition-colors ${addedItems.has(item.slug) ? "text-green-600 border-green-600 bg-green-50" : "text-[var(--muted-foreground)]"}`}
+                              className={`p-2 border border-border rounded-md hover:bg-secondary transition-colors ${addedItems.has(item.slug) ? "text-green-600 border-green-600 bg-green-50" : "text-muted-foreground"}`}
                               title="Add to Cart"
                             >
                               {addedItems.has(item.slug) ? (
@@ -528,7 +526,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
 
                             <Link
                               href={`/${locale}/items/${item.slug}`}
-                              className="bg-[var(--primary)] text-[var(--primary-foreground)] px-6 py-2 rounded-md font-cinzel text-xs uppercase tracking-wider hover:bg-[var(--primary)]/90 flex items-center"
+                              className="bg-primary text-primary-foreground px-6 py-2 rounded-md font-cinzel text-xs uppercase tracking-wider hover:bg-(--primary)/90 flex items-center"
                             >
                               View
                             </Link>
@@ -541,18 +539,18 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
               ))
             ) : (
               <motion.div className="col-span-full py-20 text-center space-y-4">
-                <div className="inline-block p-6 bg-[var(--secondary)] rounded-full mb-2">
-                  <ShoppingBag className="w-12 h-12 text-[var(--muted-foreground)]" />
+                <div className="inline-block p-6 bg-secondary rounded-full mb-2">
+                  <ShoppingBag className="w-12 h-12 text-muted-foreground" />
                 </div>
-                <h3 className="font-playfair text-3xl text-[var(--text)]">
+                <h3 className="font-playfair text-3xl text-(--text)">
                   No delicacies found
                 </h3>
-                <p className="font-cormorant text-xl text-[var(--muted-foreground)]">
+                <p className="font-cormorant text-xl text-muted-foreground">
                   Try adjusting your filters or search terms.
                 </p>
                 <button
                   onClick={resetFilters}
-                  className="text-[var(--highlight)] font-bold underline underline-offset-4 hover:text-[var(--accent)]"
+                  className="text-(--highlight) font-bold underline underline-offset-4 hover:text-accent"
                 >
                   Clear all filters
                 </button>
@@ -577,10 +575,10 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[var(--card)] w-full max-w-4xl rounded-[var(--radius)] overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh]"
+              className="bg-card w-full max-w-4xl rounded-(--radius) overflow-hidden shadow-2xl flex flex-col md:flex-row max-h-[90vh]"
             >
               {/* Modal Image */}
-              <div className="relative w-full md:w-1/2 aspect-video md:aspect-auto bg-[var(--secondary)]">
+              <div className="relative w-full md:w-1/2 aspect-video md:aspect-auto bg-secondary">
                 <Image
                   src={selectedItem.image}
                   alt={selectedItem.name.en}
@@ -588,7 +586,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                   className="object-cover"
                 />
                 <div className="absolute top-4 left-4">
-                  <span className="bg-[var(--primary)] text-[var(--primary-foreground)] px-3 py-1 text-xs font-cinzel uppercase rounded-sm shadow-md">
+                  <span className="bg-primary text-primary-foreground px-3 py-1 text-xs font-cinzel uppercase rounded-sm shadow-md">
                     Quick View
                   </span>
                 </div>
@@ -598,7 +596,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
               <div className="w-full md:w-1/2 p-6 md:p-10 flex flex-col overflow-y-auto">
                 <div className="flex justify-between items-start mb-4">
                   <div className="space-y-1">
-                    <h2 className="font-playfair text-3xl font-bold text-[var(--text)]">
+                    <h2 className="font-playfair text-3xl font-bold text-(--text)">
                       {locale === "en"
                         ? selectedItem.name.en
                         : selectedItem.name.bn}
@@ -607,7 +605,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                       {selectedItem.tags.map((t) => (
                         <span
                           key={t}
-                          className="text-[10px] font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] px-2 py-0.5 rounded-sm uppercase tracking-wider"
+                          className="text-[10px] font-bold bg-secondary text-secondary-foreground px-2 py-0.5 rounded-sm uppercase tracking-wider"
                         >
                           {t}
                         </span>
@@ -616,13 +614,13 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                   </div>
                   <button
                     onClick={() => setSelectedItem(null)}
-                    className="p-1 hover:bg-[var(--secondary)] rounded-full transition-colors text-[var(--muted-foreground)]"
+                    className="p-1 hover:bg-secondary rounded-full transition-colors text-muted-foreground"
                   >
                     <X className="w-6 h-6" />
                   </button>
                 </div>
 
-                <p className="font-cormorant text-xl text-[var(--muted-foreground)] leading-relaxed mb-8">
+                <p className="font-cormorant text-xl text-muted-foreground leading-relaxed mb-8">
                   {locale === "en"
                     ? selectedItem.description.en
                     : selectedItem.description.bn}
@@ -630,19 +628,19 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
 
                 {/* Stats */}
                 <div className="grid grid-cols-2 gap-4 mb-8">
-                  <div className="bg-[var(--secondary)]/50 p-4 rounded-lg border border-[var(--border)]">
-                    <span className="block text-xs font-cinzel text-[var(--muted-foreground)] uppercase mb-1">
+                  <div className="bg-(--secondary)/50 p-4 rounded-lg border border-border">
+                    <span className="block text-xs font-cinzel text-muted-foreground uppercase mb-1">
                       Calories
                     </span>
-                    <span className="block font-old-standard text-2xl text-[var(--text)]">
+                    <span className="block font-old-standard text-2xl text-(--text)">
                       {selectedItem.calories}
                     </span>
                   </div>
-                  <div className="bg-[var(--secondary)]/50 p-4 rounded-lg border border-[var(--border)]">
-                    <span className="block text-xs font-cinzel text-[var(--muted-foreground)] uppercase mb-1">
+                  <div className="bg-(--secondary)/50 p-4 rounded-lg border border-border">
+                    <span className="block text-xs font-cinzel text-muted-foreground uppercase mb-1">
                       Price
                     </span>
-                    <span className="block font-prata text-2xl text-[var(--highlight)]">
+                    <span className="block font-prata text-2xl text-(--highlight)">
                       ₹{selectedItem.price}
                     </span>
                   </div>
@@ -652,10 +650,10 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                 <div className="mt-auto flex gap-4">
                   <button
                     onClick={(e) => handleAddToCart(e, selectedItem)}
-                    className={`flex-1 py-3 rounded-[var(--radius)] border border-[var(--border)] font-cinzel text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${
+                    className={`flex-1 py-3 rounded-(--radius) border border-border font-cinzel text-sm uppercase tracking-widest flex items-center justify-center gap-2 transition-all ${
                       addedItems.has(selectedItem.slug)
                         ? "bg-green-600 border-green-600 text-white"
-                        : "hover:bg-[var(--secondary)] text-[var(--text)]"
+                        : "hover:bg-secondary text-(--text)"
                     }`}
                   >
                     {addedItems.has(selectedItem.slug) ? (
@@ -672,7 +670,7 @@ export function ItemsGrid({ items, locale }: ItemsGridProps) {
                   </button>
                   <Link
                     href={`/${locale}/items/${selectedItem.slug}`}
-                    className="flex-[2] py-3 rounded-[var(--radius)] bg-[var(--primary)] text-[var(--primary-foreground)] font-cinzel text-sm uppercase tracking-widest hover:brightness-110 transition-all text-center flex items-center justify-center shadow-lg"
+                    className="flex-2 py-3 rounded-(--radius) bg-primary text-primary-foreground font-cinzel text-sm uppercase tracking-widest hover:brightness-110 transition-all text-center flex items-center justify-center shadow-lg"
                   >
                     View Full Details
                   </Link>

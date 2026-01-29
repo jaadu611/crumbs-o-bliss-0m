@@ -1,17 +1,17 @@
-import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import { NextIntlClientProvider } from "next-intl"
-import { getMessages } from "next-intl/server"
-import { notFound } from "next/navigation"
-import { routing } from "@/i18n/routing" // Import shared routing config
-import type { ReactNode } from "react"
-import "../globals.css"
-import Navbar from "@/components/navbar"
-import Footer from "@/components/footer"
-import ThemeProvider from "@/components/theme-provider"
-import { CartProvider } from "@/lib/cart-context"
-import details from "@/config/details.json"
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
+import type { ReactNode } from "react";
+import "../globals.css";
+import Navbar from "@/components/navbar";
+import Footer from "@/components/Footer/FooterPage";
+import ThemeProvider from "@/components/theme-provider";
+import { CartProvider } from "@/lib/cart-context";
+import details from "@/config/details.json";
 
 // Optimize fonts: Use 'swap' to ensure text is visible during font load
 // and define variables for CSS usage
@@ -19,23 +19,13 @@ const geist = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
   display: "swap",
-})
+});
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
   display: "swap",
-})
-
-// Viewport settings for theme colors and responsiveness
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" }, // Matches standard shadcn/ui dark background
-  ],
-}
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(details.store.fullDomain),
@@ -85,7 +75,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-}
+};
 
 // Use the shared routing config to generate static params
 export function generateStaticParams() {
@@ -96,21 +86,23 @@ export default async function LocaleLayout({
   children,
   params,
 }: {
-  children: ReactNode
-  params: Promise<{ locale: string }>
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params
+  const { locale } = await params;
 
   // Ensure the locale is valid
-  if (!routing.locales.includes(locale as any)) {
+  if (!routing.locales.includes(locale as "en" | "bn")) {
     notFound();
   }
 
-  const messages = await getMessages()
+  const messages = await getMessages();
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${geist.variable} ${geistMono.variable} antialiased font-sans`}>
+      <body
+        className={`${geist.variable} ${geistMono.variable} antialiased font-sans`}
+      >
         <ThemeProvider>
           <NextIntlClientProvider messages={messages}>
             <CartProvider>
@@ -125,5 +117,5 @@ export default async function LocaleLayout({
         <Analytics />
       </body>
     </html>
-  )
+  );
 }

@@ -1,10 +1,10 @@
 export interface BakeryItem {
-  id: number;
+  id: number | string;
   slug: string;
   name: { en: string; bn: string };
   description: { en: string; bn: string };
   price: number;
-  currency: "INR";
+  currency?: "INR";
   ingredients: string[];
   calories: number;
   image: string;
@@ -46,9 +46,16 @@ export const items: BakeryItem[] = [
     },
     price: 450,
     currency: "INR",
-    ingredients: ["00 Flour", "San Marzano Tomatoes", "Buffalo Mozzarella", "Basil", "Olive Oil"],
+    ingredients: [
+      "00 Flour",
+      "San Marzano Tomatoes",
+      "Buffalo Mozzarella",
+      "Basil",
+      "Olive Oil",
+    ],
     calories: 270,
-    image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80",
     tags: ["pizza", "vegetarian", "italian", "savory"],
   },
   {
@@ -64,9 +71,16 @@ export const items: BakeryItem[] = [
     },
     price: 550,
     currency: "INR",
-    ingredients: ["Pizza Dough", "Spicy Chicken", "Jalapeños", "Mozzarella", "Onions"],
+    ingredients: [
+      "Pizza Dough",
+      "Spicy Chicken",
+      "Jalapeños",
+      "Mozzarella",
+      "Onions",
+    ],
     calories: 320,
-    image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=800&q=80",
     tags: ["pizza", "chicken", "spicy", "savory"],
   },
   {
@@ -82,9 +96,16 @@ export const items: BakeryItem[] = [
     },
     price: 480,
     currency: "INR",
-    ingredients: ["Whole Wheat Dough", "Bell Peppers", "Mushrooms", "Olives", "Corn"],
+    ingredients: [
+      "Whole Wheat Dough",
+      "Bell Peppers",
+      "Mushrooms",
+      "Olives",
+      "Corn",
+    ],
     calories: 290,
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80",
     tags: ["pizza", "vegetarian", "healthy", "savory"],
   },
 
@@ -102,9 +123,16 @@ export const items: BakeryItem[] = [
     },
     price: 650,
     currency: "INR",
-    ingredients: ["Dark Chocolate (70%)", "Cocoa Powder", "Cream", "Butter", "Eggs"],
+    ingredients: [
+      "Dark Chocolate (70%)",
+      "Cocoa Powder",
+      "Cream",
+      "Butter",
+      "Eggs",
+    ],
     calories: 450,
-    image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
     tags: ["cake", "chocolate", "dessert", "sweet"],
   },
   {
@@ -120,9 +148,16 @@ export const items: BakeryItem[] = [
     },
     price: 600,
     currency: "INR",
-    ingredients: ["Cake Flour", "Cocoa Powder", "Cream Cheese", "Buttermilk", "Vanilla"],
+    ingredients: [
+      "Cake Flour",
+      "Cocoa Powder",
+      "Cream Cheese",
+      "Buttermilk",
+      "Vanilla",
+    ],
     calories: 410,
-    image: "https://sahnibakery.com/cdn/shop/products/ROYALREDVELVETHEARTCAKE1KG15992KG_2999.progressive.jpg?v=1609479174",
+    image:
+      "https://sahnibakery.com/cdn/shop/products/ROYALREDVELVETHEARTCAKE1KG15992KG_2999.progressive.jpg?v=1609479174",
     tags: ["cake", "red-velvet", "dessert", "party"],
   },
   {
@@ -138,9 +173,16 @@ export const items: BakeryItem[] = [
     },
     price: 750,
     currency: "INR",
-    ingredients: ["Cream Cheese", "Blueberries", "Graham Crackers", "Sour Cream", "Sugar"],
+    ingredients: [
+      "Cream Cheese",
+      "Blueberries",
+      "Graham Crackers",
+      "Sour Cream",
+      "Sugar",
+    ],
     calories: 380,
-    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80",
+    image:
+      "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800&q=80",
     tags: ["cake", "cheesecake", "fruit", "premium"],
-  }
+  },
 ];
